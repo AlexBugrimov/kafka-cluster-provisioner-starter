@@ -1,0 +1,35 @@
+plugins {
+    id 'java-library'
+    alias(libs.plugins.springBoot)
+    alias(libs.plugins.springDependencyManagement)
+}
+
+group = 'ru.dev.bug'
+version = '0.0.1'
+description = 'kafka-cluster-provisioner-starter'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(libs.versions.java.get())
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = "https://packages.confluent.io/maven/"
+    }
+}
+
+dependencies {
+    api libs.bundles.spring.core
+    annotationProcessor libs.spring.boot.configuration.processor
+    compileOnlyApi libs.spring.boot.configuration.processor
+    compileOnlyApi libs.kafka.avro.serializer
+    testImplementation libs.spring.boot.starter.test
+    testRuntimeOnly libs.junit.platform.launcher
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
